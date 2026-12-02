@@ -1,6 +1,6 @@
 # MaiBot ChatGPT 订阅助手
 
-把你的 ChatGPT 账号连接到 MaiBot，让 MaiBot 使用你的 ChatGPT 订阅进行文字聊天、识别图片和使用工具。**不需要单独购买 API 服务或填写 API Key。**
+把你的 ChatGPT 账号连接到 MaiBot，让 MaiBot 使用你已有的 ChatGPT 订阅进行文字聊天、看图和使用工具。只需登录并确认授权，不需要另外申请 API 密钥。
 
 这是社区开发的插件，并非 OpenAI 官方产品。登录时会跳转到 ChatGPT 官方授权页面；插件使用独立登录会话，不读取浏览器或 Codex 的登录信息。
 
