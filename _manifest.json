@@ -2,9 +2,9 @@
   "manifest_version": 2,
   "id": "github.ffffffpy.chatgpt_subscription",
   "plugin_type": "provider",
-  "name": "MaiBot ChatGPT Subscription Provider",
-  "description": "独立 SIWC 会话；文本、Planner 函数工具与视觉输入",
-  "version": "0.5.0",
+  "name": "MaiBot ChatGPT 订阅助手",
+  "description": "连接你的 ChatGPT 账号，让 MaiBot 能聊天、看图和使用工具；无需单独购买 API 服务。",
+  "version": "0.5.1",
   "author": {
     "name": "Helw",
     "url": "https://github.com/FFFFFFpy"
@@ -22,7 +22,11 @@
     "max_version": "2.23.0"
   },
   "dependencies": [
-    {"type": "python_package", "name": "tomlkit", "version_spec": ">=0.13.3,<1"},
+    {
+      "type": "python_package",
+      "name": "tomlkit",
+      "version_spec": ">=0.13.3,<1"
+    },
     {
       "type": "python_package",
       "name": "httpx",

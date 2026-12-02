@@ -1,20 +1,26 @@
-# MaiBot ChatGPT Subscription Provider
+# MaiBot ChatGPT 订阅助手
 
-以本人 ChatGPT 订阅为 MaiBot 提供文本、视觉和 Planner 函数工具。插件在 MaiBot 中注册厂商类型 `maibot.chatgpt.subscription`，使用独立 OAuth 登录，不读取浏览器或 Codex 凭据，不需要付费 API Key。非 OpenAI 官方插件。
+把你的 ChatGPT 账号连接到 MaiBot，让 MaiBot 使用你的 ChatGPT 订阅进行文字聊天、识别图片和使用工具。**不需要单独购买 API 服务或填写 API Key。**
 
-## 安装与连接
+这是社区开发的插件，并非 OpenAI 官方产品。登录时会跳转到 ChatGPT 官方授权页面；插件使用独立登录会话，不读取浏览器或 Codex 的登录信息。
 
-插件 ID：`github.ffffffpy.chatgpt_subscription`。市场收录后在 MaiBot WebUI 的「插件市场」搜索插件名；审核期间可从 [GitHub Releases](https://github.com/FFFFFFpy/maibot-chatgpt/releases) 获取对应版本源码，解压后以包含清单和入口的那一层作为插件目录。
+## 普通用户：安装与连接
 
-1. 启用插件，打开详情页的「订阅连接」，点击「使用 ChatGPT 继续」，打开官方授权链接。
-2. 同机登录可自动接收回调；远端部署时，将浏览器最后的完整返回地址粘回插件页。不要向任何人发送该地址。LAN HTTP 管理页仅在可信网络使用。
-3. 显示「已连接」后刷新模型，勾选并确认写入模型库，或使用「复制 ID」手动添加。先点模型行的 ⚡ 测试，再手动分配任务。
+插件 ID：`github.ffffffpy.chatgpt_subscription`。在 MaiBot WebUI 的「插件市场」搜索「MaiBot ChatGPT 订阅助手」并安装、启用。市场审核期间，也可以从 [GitHub Releases](https://github.com/FFFFFFpy/maibot-chatgpt/releases) 下载对应版本。
+
+1. 打开插件详情页的「订阅连接」，点击「使用 ChatGPT 继续」。
+2. 在打开的 ChatGPT 页面登录并确认授权。如果 MaiBot 和浏览器不在同一台设备上（例如 MaiBot 部署在 NAS 或 Docker 中），授权后把浏览器最后显示的完整返回地址复制回插件页面。**这个地址包含登录凭据，不要发给任何人。**
+3. 页面显示「已连接」后，点击「刷新模型」，勾选想使用的模型并确认写入模型库；也可以复制模型 ID 后手动添加。回到 MaiBot 模型库，先点模型行右侧的 ⚡ 测试，确认可用后再分配任务。
 
 ### 从 0.4.x 或更早的本地预览版迁移
 
 旧 ID 为 `local.maibot.chatgpt_subscription`；宿主会把市场版当成**另一个插件**。先暂停相关任务、私下备份旧插件数据与配置，再禁用并卸载旧插件代码；不要同时启用两版，它们注册相同的厂商类型。安装新版后在新插件页重新登录，检查并发等设置。插件不跨数据目录读取或自动复制旧凭据。已有模型条目和任务分工通常无需重建；确认厂商类型后做单模型测试。不要将备份提交到仓库或工单。
 
 基线：MaiBot 1.4.8 / SDK 2.23.0 / Python 3.12。详见[兼容性说明](docs/compatibility-report.md)。本项目采用 [MIT](LICENSE)，第三方许可另见[来源说明](THIRD_PARTY_NOTICES.md)。
+
+## 进阶说明（一般用户可以跳过）
+
+下面是模型测试、工具调用、缓存和运维的详细说明。只想连接账号并使用模型的话，前面的「普通用户：安装与连接」已经够用。
 
 ## 分工前测试单个模型
 
